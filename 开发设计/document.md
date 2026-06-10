@@ -40,3 +40,32 @@ Java `long` 范围 -2^63 ~ 2^63-1, 而前端 `Number.MAX_SAFE_INTEGER` 为 2^53 
 主键不再使用自增 ID，而是用 UUID 或 Snowflake ID(分布式唯一 ID 生成算法)
 
 pg18613196286
+
+### 文件下载
+
+浏览器只允许前端访问少数几个简单响应头：
+
+- Cache-Control
+- Content-Language
+- Content-Type
+- Expires
+- Last-Modified
+- Pragma
+
+`Content-Disposition`、`Content-Length` 等就需要后端显示暴露
+
+```js
+// axios interceptors.response
+const {
+  headers,
+  status,
+  data: { code },
+  data,
+} = response
+if (data instanceof Blob) {
+  return Promise.resolve({
+    data,
+    disposition: decodeURIComponent(headers['content-disposition'].match(/filename=(.*?);/)?.[1]),
+  })
+}
+```

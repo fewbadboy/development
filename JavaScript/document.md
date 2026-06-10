@@ -44,6 +44,21 @@ is(v1, v2) // 比较严格相等
 
 `JSON.parse` 纯文本转换，就算解析出来的看起来是脚本也绝对不执行，是安全的 API
 
+## Array
+
+```js
+reduce()
+
+```
+
+```js
+[func1, func2, func3]
+  .reduce((p, f) => p.then(f), Promise.resolve())
+  .then((result3) => {
+    /* use result3 */
+  })
+```
+
 ## String
 
 字符串基本上以 1 个 UTF-16 编码单元表示(有些字符占 2 个编码单元)
@@ -55,11 +70,37 @@ codePointAt(index) // 返回编码 0 - 0x10FFFF 的 Unicode 码点
 
 Array.from(str).length // 将字符串转换为数组，底层按 codePoint 分割, 类似 for...of 循环
 // 多个 codePoint 组成的字符(emoji) 使用 Intl.Segmenter 分割
+const DATE_REG = /(?<year>\d{4})\/(?<month>\d{2})\/(?<day>\d{2}) (?<hour>\d{2}):(?<minute>\d{2}):(?<second>\d{2})/
+'00 00 00 01 01 ? 2026'.match(DATE_REG)?.groups
+// { year: '2026', month: '01', day: '01', hour: '00', minute: '00', second: '00' }
+```
+
+## Promise
+
+```js
+const wait = () => new Promise((resolve) => setTimeout(resolve, 1000)
 ```
 
 ## Iterator
 
 提供一个 `[Symbol.iterator]()` 方法，`next()` 返回迭代器结果对象
+
+```js
+function* fibonacci() {
+  let current = 0;
+  let next = 1;
+  while (true) {
+    const reset = yield current;
+    [current, next] = [next, next + current];
+    if (reset) {
+      current = 0;
+      next = 1;
+    }
+  }
+}
+const sequence = fibonacci()
+sequence.next().value
+```
 
 ## RegExp
 
@@ -78,7 +119,7 @@ Array.from(str).length // 将字符串转换为数组，底层按 codePoint 分�
 let date = '2026-01-06'
 date.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1'); // "06/01/2026"
 
-// 反引用(引用前面的捕获组)
+// 引用(引用前面的捕获组) \k<name> 引用命名捕获组
 /(\d)\1/; re.test('11'); // true
 ```
 
