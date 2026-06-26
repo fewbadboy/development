@@ -11,7 +11,7 @@
 ## 命令
 
 ```shell
-git init --initial-branch=main # default name: master
+git init --initial-branch=main # -b main
 ```
 
 ## branch
@@ -63,7 +63,7 @@ git pull [<远程名>] [<远程分支名>:<本地分支名>]
 
 # 推送到上游 git push <remote> <branch>
 # 将本地的 master 分支推送到远程 master 分支，远程不存在时会自动创建
-git push origin master
+git push --set-upstream origin master
 
 # 将本地的 master 分支推送到远程 main 分支
 git push origin master:main

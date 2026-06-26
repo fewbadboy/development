@@ -63,9 +63,10 @@ const {
   data,
 } = response
 if (data instanceof Blob) {
+  // 1. RFC 5987（优先）
   return Promise.resolve({
     data,
-    disposition: decodeURIComponent(headers['content-disposition'].match(/filename=(.*?);/)?.[1]),
+    disposition: decodeURIComponent(headers['content-disposition'].match(/filename\*=UTF-8''(.+?)(;|$)/)?.[1]),
   })
 }
 ```

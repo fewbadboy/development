@@ -21,3 +21,45 @@
 Spline + Vue3
 
 - dependencies `@splinetool/viewer`
+
+V8 JS 引擎
+Event Loop 事件循环
+Rendering Pipeline 渲染管线
+
+Task
+↓
+Microtask
+↓
+Style
+↓
+Layout
+↓
+rAF
+↓
+Paint
+↓
+Composite
+
+① JS执行上下文
+   ↓
+② Event Loop
+   ↓
+③ Promise/Microtask
+   ↓
+④ 浏览器渲染流程
+      Style
+      Layout
+      Paint
+      Composite
+   ↓
+⑤ requestAnimationFrame
+
+## openai
+
+### whisper
+
+语音转文字
+
+### [tts](https://github.com/coqui-ai/tts)
+
+Text-to-Speech
