@@ -102,82 +102,7 @@ new Intl.DateTimeFormat("zh-CN", {
   - pageX/Y 鼠标在页面上的坐标(包含滚动距离)
   - offsetX/Y 事件对象与目标节点的内部填充的偏移量
 
-## MediaSource (MSE)
-
-动态填充媒体数据
-
-```js
-const mediaSource = new MediaSource()
-// 只能使用 src
-video.src = URL.createObjectURL(mediaSource)
-sourceBuffer.appendBuffer(segment)
-/**
- * 维护一个固定窗口
- * sourceBuffer.addEventListener(
- *  'updateend',
- *  () => {
- *    if (video.currentTime > 60) {sourceBuffer.remove(0, currentTime - 60)}
- * })
- */
-```
-
-## MediaRecorder
-
-提供便捷录制媒体的功能
-
-```js
-const stream = await navigator.mediaDevices.getUserMedia({
-  audio: true,
-})
-const recorder = new MediaRecorder(stream)
-const chunks: Blob[] = []
-recorder.ondataavailable = (e) => {
-  chunks.push(e.data)
-}
-recorder.onstop = () => {
-  const blob = new Blob(chunks, {
-    type: 'audio/webm',
-  })
-}
-recorder.start()
-```
-
-## MediaStream
-
-媒体内容流
-
-## AudioWorklet
-
-## RTCDataChannel
-
-```js
-const pc = new RTCPeerConnection()
-const dc = pc.createDataChannel("my channel")
-
-dc.onmessage = (event) => {
-  console.log(`received: ${event.data}`)
-}
-
-dc.onopen = () => {
-  console.log("datachannel open")
-}
-
-dc.onclose = () => {
-  console.log("datachannel close")
-}
-```
-
-## RTCPeerConnection
-
-本地计算机与远程对等端之间的 WebRTC 连接
-
-```js
-const pc = new RTCPeerConnection()
-const stream = new MediaStream()
-stream.addTrack(track)
-// srcObject 播放实时流媒体
-video.srcObject = stream
-```
+## WebRTC
 
 ## CSP
 
@@ -220,15 +145,7 @@ Content-Length: 1048576
 Chrome 需要 [hls.js](https://github.com/video-dev/hls.js/)
 直播缺点：延迟高，6s 一个 ts，播放器通常缓存 3个 segment 那么延迟 18s。现实 10-30s 很常见
 
-WebRTC:
-
-mediasoup:
-
-```shell
-npm install mediasoup-client
-```
-
-Socket.IO
+[mediasoup](https://mediasoup.org/)
 
 ### GStreamer
 

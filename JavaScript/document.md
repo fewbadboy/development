@@ -5,6 +5,8 @@
 [MIME_types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types)
 `data:[<media_type>][;base64],<data>`
 
+[Base64](https://developer.mozilla.org/en-US/docs/Glossary/Base64)
+
 ## shallow clone
 
 复制一个对象的第一层属性，对于嵌套的对象或数组，浅拷贝并不会递归地复制它们的内部数据，而是复制它们的引用
@@ -16,7 +18,7 @@
 |          类型          |            序列化结果             |
 | :--------------------: | :-------------------------------: |
 |          函数          |              被忽略               |
-|         Symbol         |              被忽略               |
+|         Symbol         | 被忽略(对象属性值)/null(数组元素) |
 |       undefined        | 被忽略(对象属性值)/null(数组元素) |
 | 循环应用(obj.self=obj) |             抛出错误              |
 |      DOM 节点对象      |                {}                 |
@@ -53,6 +55,21 @@
 3. `JSON.stringify()` 序列化对象自身可枚举的属性
 
 `JSON.parse` 纯文本转换，就算解析出来的看起来是脚本也绝对不执行，是安全的 API
+
+## JSON
+
+静态方法
+
+- stringify(value, replacer, space)
+
+|          类型          |            序列化结果             |
+| :--------------------: | :-------------------------------: |
+|          NaN           |              null                 |
+|          Infinity      |              null                 |
+
+```js
+JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
+```
 
 ## Array
 
