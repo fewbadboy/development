@@ -31,6 +31,7 @@ code {
 
 ```scss
 // styles.scss
+// 每个模块只能使用一次，即该模块首次加载时
 @use 'base' with (
   $black: #222,
 );
