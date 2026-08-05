@@ -146,12 +146,3 @@ Chrome 需要 [hls.js](https://github.com/video-dev/hls.js/)
 直播缺点：延迟高，6s 一个 ts，播放器通常缓存 3个 segment 那么延迟 18s。现实 10-30s 很常见
 
 [mediasoup](https://mediasoup.org/)
-
-### GStreamer
-
-多媒体处理框架(桌面程序、服务端、边缘设备)
-擅长：实时流、低延迟、复杂媒体管线、插件化
-
-### FFmpeg
-
-擅长：转码、剪辑、截图、离线处理

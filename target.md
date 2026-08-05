@@ -62,4 +62,7 @@ Composite
 
 ### [tts](https://github.com/coqui-ai/tts)
 
+9741196
 Text-to-Speech
+
+虚拟电厂登录页背景，大面积左侧2.5D科技插画，数字孪生、电网调度中心、风电、光伏、储能、电动汽车充电站、数据中心、智慧能源管理、全息数据大屏、蓝色玻璃科技风、Glassmorphism、浅蓝渐变、科技弥散光、高端企业SaaS登录背景、Dribbble风、大师构图、右侧40%留白用于登录框、不包含文字、不包含UI、4K高清

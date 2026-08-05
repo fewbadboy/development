@@ -6,36 +6,17 @@
 --main-color: #409eff;
 ```
 
-## accent-color
-
-`<input type="checkbox">` `<input type="radio">` `<input type="range">` 及 `<progress>`
-
-## animation
-
-- animation-composition: replace/add/accumulate
-- animation-direction: normal/reverse/alternate/alternate-reverse
-- animation-fill-mode: none/forwards/backwards/both
-- animation-play-state: paused/running
-- animation-timing-function: ease-in-out/linear/steps/cubic-bezier
-
 ## backdrop-filter
 
-## caret
+作用域当前元素底下的背景，通常制作毛玻璃磨砂效果，高斯模糊遮罩层
 
-- caret-color
-
-## clip
+## clip-path
 
 - clip-path: inset/circle/ellipse/polygon/path/rect
 
 ## filter
 
-- blur() 模糊度
-- drop-shadow() 阴影
-- grayscale() 灰度
-- sepia() 橙色
-- saturate() 饱和度
-- contrast() 对比度
+作用于当前元素本身(包括背景，文字及子元素)
 
 ## grid
 
@@ -51,12 +32,13 @@
     "a a b"
     "a a b";
   /* 显示网格轨道的大小 */
-  grid-template-columns: repeat(3, 1fr); /* fraction min-content max-content minmax() */
+  /** fraction */
+  grid-template-columns: repeat(3, 1fr); /* min-content max-content minmax() */
   grid-template-rows: 100px;
   /* 内容超出显示定义的网格轨道，自动创建的轨道的行为 */
   grid-auto-columns: 100px;
   grid-auto-rows: 100px;
-  grid-auto-flow: row;
+  grid-auto-flow: row; /* 自动排序算法工作方式 */
   /* 网格间距 */
   grid-column-gap: 16px;
   grid-row-gap: 16px;
@@ -67,10 +49,6 @@
 }
 ```
 
-## offset
+## mask
 
-- offset-anchor
-- offset-distance
-- offset-path
-- offset-position
-- offset-rotate
+类似 PhotoShop 图层蒙版，透明的地方透明，不透明的地方保留

@@ -421,20 +421,3 @@ evtSource.onmessage = (event) = {
 // 监听命名事件
 evtSource.addEventListener("notice", (e) => {})
 ```
-
-## Call Stack
-
-JavaScript 执行函数的“栈结构容器”，记录当前正在执行的函数
-
-## Microtask Queue
-
-microtask
-
-```js
-//  调度一个微任务
-queueMicrotask(() => {
-  // task
-})
-```
-
-## 浏览器 Event loop
