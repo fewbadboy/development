@@ -1,18 +1,5 @@
 # Sass
 
-## 变量
-
-```scss
-//_base.scss
-$primary-color: red !default;
-$black: #000 !default;
-$box-shadow: 0 0.5rem 1rem rgba($black, 0.15) !default;
-
-code {
-  box-shadow: $box-shadow;
-}
-```
-
 ## 文件
 
 下划线开头的 `scss` 文件称为部分，不会生成 css 文件， 与 `@use` 规则一起使用

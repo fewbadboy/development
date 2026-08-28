@@ -6,9 +6,7 @@
 
 ```js
 // .wxs
-module.exports = {
-
-}
+module.exports = {}
 
 <wsx src="" module="moduleName">
 ```

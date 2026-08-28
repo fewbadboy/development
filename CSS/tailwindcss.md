@@ -11,37 +11,6 @@
 }
 ```
 
-## 使用 Lightning CSS 去处理嵌套 CSS
-
-```css
-@import "tailwindcss";
-.typography {
-  .danger-text {
-  }
-}
-```
-
-## 共享上下文
-
-```vue
-<style scoped>
-  @reference '../app.css';
-  .btn {
-    @apply bg-blue-500;
-  }
-</style>
-```
-
-或 使用全局定义变量
-
-```vue
-<style scoped>
-  .btn {
-    background-color: var(--color-blue-500);
-  }
-</style>
-```
-
 ## 自定义类
 
 [default-theme-variable-reference](https://tailwindcss.com/docs/theme#default-theme-variable-reference)

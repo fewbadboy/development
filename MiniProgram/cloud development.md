@@ -8,7 +8,9 @@ wx.cloud.uploadFile()
 
 ## 定时触发器
 
-```js
+配置文件放在定时执行那个云函数的根目录下
+
+```json
 {
   "triggers": [
     {
@@ -29,10 +31,11 @@ wx.cloud.uploadFile()
 
 ```js
 /**
- * 复合索引
- * 最左匹配原则：查询条件必须从复合索引的最左边字段开始，索引才能被有效利用
+ * 单字段索引时，排序方向不影响 SQL 排序执行速度
  * 
- * 针对俩索引顺序不一样的需要重新排序
+ * 复合索引
+ * 最左匹配原则：查询条件必须从复合索引的最左边字段开始，索引才能被有效命中
+ * 俩字段一个升序一个降序
  */
 db.user.createIndex({
   id_card: 1,
@@ -62,7 +65,7 @@ db.user.createIndex({
   "write": "auth.openid === doc._openid",
   "create": true,
   "update": true,
-  "delate": "get(`database.user.${id}`).isManager"
+  "delate": "get(`database.user.${id}`).isManager" // 仅管理员才能删除
 }
 ```
 
@@ -82,6 +85,7 @@ const cloud = require("wx-server-sdk");
 cloud.init({
   env: cloud.DYNAMIC_CURRENT_ENV,
 });
+
 const db = cloud.database({
   throwOnNotFound: false, // 防止 doc.get 获取不到抛出异常
 });
@@ -135,10 +139,16 @@ wx.cloud.callFunction({
 ```js
 const _ = db.command
 const $ = db.command.aggregate // 聚合
-const MAX_LIMIT = 100 // 云函数一次性获量最大数量，小程序端请求数据库时限制 20
-db.collection('users').doc('id').get().then(({ data }) => {  })
+/**
+ * 云函数一次性获量最大数量 100
+ * 小程序端请求数据库时限制 20
+ * 分批次获取所有数据
+ *  */ 
+const MAX_LIMIT = 100 
+db.collection('users').doc('id').get().then(({ data }) => {  }) // 对象
 
-db.collection('users').get().then(({ data }) => {  })
+db.collection('users').where({ done: true }).get().then(({ data }) => {  }) // 数组
+
 db.collection('users')
   .where({ age: _.gte(18).and(_.lt(45)) })
   .skip(0)
@@ -149,7 +159,6 @@ db.collection('users')
  * 优化: 
  * _id 索引默认升序
  * lastId 游标分页
- * 
  */
 
 const { lastId, keyword } = event
@@ -206,7 +215,8 @@ db.collection('users').doc('id').remove() // 删除单个记录
 
 /**
  * 聚合
- * 返回 { list： [{ _id, sales }] }
+ * 按照 group 字段分组
+ * 返回 { list： [{ _id, avg }] }
  *  */ 
 await db.collection('users').aggregate()
   .match()

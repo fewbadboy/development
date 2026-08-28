@@ -62,6 +62,9 @@ console.log(arr[0])
 
 ## HTML DOM API
 
+- Element
+  - clientWidth/Height 元素的宽度/高度，不包括滚动条、边框和外边距
+  - scrollWidth/Height 元素内容的宽度/高度，包括滚动条
 - HTMLElement
   - dataset
   - offsetTop/Left 当前元素相对其 offsetParent 元素的顶部内边距的偏移量
@@ -101,6 +104,31 @@ new Intl.DateTimeFormat("zh-CN", {
   - clientX/Y(x/y) 鼠标在元素上的坐标
   - pageX/Y 鼠标在页面上的坐标(包含滚动距离)
   - offsetX/Y 事件对象与目标节点的内部填充的偏移量
+
+## IntersectionObserver
+
+实时监测“一个元素是不是出现在屏幕里了，以及露出了多少”
+
+异步的，观察逻辑运行在浏览器的主线程之外，只有在交叉状态发生变化时才触发回调，性能极佳
+
+```js
+const observer = new IntersectionObserver((entries, self) => {
+  entries.forEach((entry) => {
+    // entry.isIntersecting 表示元素是否进入视口
+    if (entry.isIntersecting) {
+      console.log('元素出现在视野中了！', entry.target)
+      // 可以在这里加载图片，或者播放动画
+      // 如果只需要触发一次，可以取消观察：
+      // self.unobserve(entry.target)
+    }
+  })
+}, {
+  threshold: 0.5 // 元素露出 50% 时触发回调
+})
+
+const target = document.querySelector('#my-element')
+observer.observe(target)
+```
 
 ## WebRTC
 

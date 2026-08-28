@@ -1,9 +1,5 @@
 # 开发设计规范
 
-## 前端
-
-Hybrid Rendering 混合渲染
-
 ## 后端
 
 ### 接口属性
@@ -19,16 +15,8 @@ Hybrid Rendering 混合渲染
 
 ```json
 {
-  "status": "ENABLED"
-}
-```
-
-或
-
-```json
-{
-  "status": 1,
-  "statusName": "启用"
+  "value": 1,
+  "label": "启用"
 }
 ```
 

@@ -5,8 +5,6 @@
 [MIME_types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types)
 `data:[<media_type>][;base64],<data>`
 
-[Base64](https://developer.mozilla.org/en-US/docs/Glossary/Base64)
-
 ## shallow clone
 
 复制一个对象的第一层属性，对于嵌套的对象或数组，浅拷贝并不会递归地复制它们的内部数据，而是复制它们的引用
@@ -36,19 +34,8 @@
 静态方法
 
 - assign(target, source1, ...) 复制所有 source 自身可枚举属性到 target 对象
-- defineProperty(obj, prop, descriptor)
-- entries(obj) [[key, value],...]
-- fromEntries(iterable)
-- freeze(obj)
-- hasOwn(obj, prop)
 - groupBy(items, callbackFn)
 - is(v1, v2) 比较严格相等
-- setPrototypeOf(obj, prototype)
-
-实例属性
-
-- isPrototypeOf(obj)
-- propertyIsEnumerable(prop)
 
 1. `for...in` 遍历对象自身和继承的可枚举属性
 2. `Object.keys()` 遍历对象自身的所有可枚举的属性的键名
@@ -87,17 +74,7 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 - at(index) index < 0 时，访问索引 index + array.length 的值
 - copyWithin(element, start, end) 将该数组的一部分复制到同一数组的另一个位置
 - fill(value, start, end)
-- find(callbackFn, thisArg) 返回第一个满足测试函数的元素
-- findIndex(callbackFn, thisArg) 返回第一个满足测试函数的元素
-- flat(depth)
-- flatMap(callbackFn, thisArg)
-- includes(searchElement, fromIndex)
-- map(callbackFn, thisArg)
 - reduce(callbackFn, initialValue): `(accumulator, currentValue, currentIndex, array)`
-- reduceRight
-- toReversed
-- toSorted
-- toSpliced
 
 ```js
 [func1, func2, func3]
@@ -109,26 +86,14 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 
 ## String
 
-字符串基本上以 1 个 UTF-16 编码单元表示(有些字符占 2 个编码单元)
-
-静态方法
-
-- raw(str)
-
 实例属性
 
 - at(index)
-- endsWith(searchString, endPosition) 返回 boolean
 - startsWith(searchString, position) 返回 boolean
-- includes(searchString, position) 返回 boolean
-- isWellFormed()
-- toWellFormed()
 - match(regexp) 返回一个数组匹配结果 或 null
 - padEnd(targetLength, padString)
 - repeat(count)
 - replace(pattern, replacer): replacer(match, p1, p2,... pN, offset, string, groups)
-- search(regexp) 返回第一次匹配到的位置 或者 -1
-- trimEnd()
 
 ```js
 "xxx".replace("", "_") // "_xxx"
@@ -142,40 +107,14 @@ Array.from(str).length // 将字符串转换为数组，底层按 codePoint 分�
 // 多个 codePoint 组成的字符(emoji) 使用 Intl.Segmenter 分割
 
 const DATE_REG = /(?<year>\d{4})\/(?<month>\d{2})\/(?<day>\d{2}) (?<hour>\d{2}):(?<minute>\d{2}):(?<second>\d{2})/
-'00 00 00 01 01 ? 2026'.match(DATE_REG)?.groups
+'2026/01/01 00:00:00'.match(DATE_REG)?.groups
 // { year: '2026',month: '01',day: '01',hour: '00',minute: '00',second: '00' }
 ```
 
 ## Promise
 
-静态方法
-
-- try(func, arg1, arg2, ...)
-- withResolvers
-
 ```js
 const wait = () => new Promise((resolve) => setTimeout(resolve, 1000)
-```
-
-## Iterator
-
-提供一个 `[Symbol.iterator]()` 方法，`next()` 返回迭代器结果对象
-
-```js
-function* fibonacci() {
-  let current = 0;
-  let next = 1;
-  while (true) {
-    const reset = yield current;
-    [current, next] = [next, next + current];
-    if (reset) {
-      current = 0;
-      next = 1;
-    }
-  }
-}
-const sequence = fibonacci()
-sequence.next().value
 ```
 
 ## RegExp
@@ -196,7 +135,7 @@ let date = '2026-01-06'
 date.replace(/(\d{4})-(\d{2})-(\d{2})/, '$3/$2/$1'); // "06/01/2026"
 
 // 引用(引用前面的捕获组) \k<name> 引用命名捕获组
-/(\d)\1/; re.test('11'); // true
+/(\d)\1/.test('11'); // true
 ```
 
 ```js
@@ -206,18 +145,13 @@ RegExp.prototype.test(str);
 
 ## Date
 
-静态方法
-
-- now()
-- parse()
-
 实例方法
 
-- getDate() 返回月份日期
+- getDay() 返回 0(周日)-6(周六)
+- getDate() 返回该月的第几天
 - setDate(dateValue)
 - setFullYear(yearValue, monthValue, dateValue)
 - setHours(hoursValue, minutesValue, secondsValue, msValue)
-- getDay() 返回 0(周日)-6(周六)
 - getTime()
 
 ## cache 优化
@@ -397,27 +331,4 @@ const myWorker = new Worker(new URL("worker.js", import.meta.url))
 myWorker.postMessage('Hello')
 
 // Content-Security-Policy worker-src 'self' https://other_origin.com blob:
-```
-
-## Service Worker
-
-## Server-sent Event
-
-```js
-/**
- * 不通过 HTTP/2 使用时，浏览器限制了最大开放连接数为 6 个
- * HTTP/2 下默认 100
- * Content-Type: text/event-stream
- * Access-Control-Allow-Credentials: true
- * Access-Control-Allow-Origin: https://your-site.com
- */
-const evtSource = new EventSource("", {
-  withCredentials: true, // cookies、Authorization
-})
-evtSource.onmessage = (event) = {
-  console.log(event.data)
-}
-
-// 监听命名事件
-evtSource.addEventListener("notice", (e) => {})
 ```

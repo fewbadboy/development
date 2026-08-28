@@ -48,7 +48,3 @@
   grid-column: 1 / span 2;
 }
 ```
-
-## mask
-
-类似 PhotoShop 图层蒙版，透明的地方透明，不透明的地方保留

@@ -1,18 +1,9 @@
 # ThreeJS
 
-## 材质绘制软件
-
-高模--低模
-
-高模 -> 烘培贴图 (Render - Cycles)
-
-PBR 写实
-
 ## Timer
 
-- getDelta() 获取上一次调用 getDelta() 以来的时间间隔
-- getElapsedTime() 获取自创建 Timer 以来的时间间隔
-- update(timestamp) 更新内部状态
+- getDelta() 两帧之间的时间间隔
+- getElapsed() 获取自创建 Timer 以来的时间间隔
 
 ```js
 // 用 delta 来移动物体，保证不同帧率下速度一致
@@ -22,38 +13,18 @@ mesh.position.x += speed * delta;
 
 ## Object3D
 
-- pivot = null 旋转和缩放的控制点
-- position = (0,0,0)
-- rotation = (0,0,0)
-- scale = (1,1,1)
 - matrixAutoUpdate = true, false 时静态对象关闭模型的矩阵更新，提高性能
-- getObjectByName(name)
-- getObjectsByName(name, value, result)
-- lookAt(x, y, z)
-- rotateOnAxis(axis, radius)
 - traverse(callback)
 - updateMatrix() 修改属性后手动更新矩阵
 
-## Loader
-
-抽象类
-
 ## MathUtils
-
-- isPowerOfTwo(value)
-- ceilPowerOfTwo(value) 向上取整到最近的 2 的幂次
-- floorPowerOfTwo(value)
-- degToRad
-- radToDeg
-- lerp(start, end, t) t 是 0 到 1 之间，返回 start 和 end 之间的值
-- clamp(value, min, max) 超过范围就返回边界值
-- pingpong(x, length) 随着 x 增加，返回值在 0 和 length 之间循环变化
-- randInt(min, max)
-- randFloatSpread(range) 返回 -range/2 到 range/2 之间的随机数
 
 ```js
 function animate(timestamp) {
-  cube.position.y = THREE.MathUtils.pingpong(timestamp / 1000, 1)
+  /**
+   * 2 秒内上下移动 2 个单位，循环播放
+   */
+  cube.position.y = THREE.MathUtils.pingpong(timestamp / 1000, 2)
   requestAnimationFrame(animate)
 }
 ```
@@ -94,43 +65,6 @@ Blender `修改器-生成-精简` 就是减少模型面数，高模 1.0 中模 0
 
 大量相同的 material 但是 geometry 和 transformations 不同是可以来优化渲染的性能
 
-## BufferAttribute
-
-THREE.BufferAttribute(array, itemSize)
-
-## BufferGeometry
-
-- setAttribute(name, attribute)
-- setIndex(index: BufferAttribute | number[]) 设置索引，用于渲染三角形面
-
-```js
-const geometry = new THREE.BufferGeometry()
-const vertices = new Float32Array([
-  0, 0, 0,
-  1, 0, 0,
-  0, 1, 0
-])
-const uvs = new Float32Array([
-  0, 0,
-  1, 0,
-  0.5, 1
-])
-geometry.setAttribute('position', new THREE.BufferAttribute(vertices, 3))
-/**
- * 纹理坐标，顶点对应纹理贴图上的位置
- * u: 水平方向，v: 垂直方向，范围 0-1，(0,0) 左下角，(1,1) 右上角
- *  */ 
-geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2))
-geometry.setIndex([0, 1, 2])
-geometry.computeVertexNormals() // 计算顶点法线，用于光照效果
-
-// geometry 顶点修改后必须在重新计算边界框和边界球
-geometry.computeBoundingBox() // 计算模型的边界框
-geometry.computeBoundingSphere() // 计算模型的边界球
-```
-
-边界框和边界球用于碰撞检测、视锥体裁剪等优化技术，可以提高渲染性能。
-
 ## Material
 
 - Basic 不受光照影响，适合简单的颜色或纹理
@@ -139,23 +73,12 @@ geometry.computeBoundingSphere() // 计算模型的边界球
 - Standard 基于物理的材质，支持金属度 metalness 和粗糙度 roughness 两个参数，适合写实效果
 - Physical 基于物理的材质，支持金属度和粗糙度，适合写实效果
 
-- alphaTest 透明测试，设置透明阈值，小于阈值的片元不渲染
-- needsUpdate
-- transparent = false
-
 ## Texture
 
 贴图大小推荐：512 / 1024/ 2048，压缩(KTX2)
 
 ```js
 import { KTX2Loader } from 'three/examples/jsm/loaders/KTX2Loader.js'
-
-// Blender 导出时 Draco 压缩过
-import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js'
-
-// Vite 时
-// dracoLoader.setDecoderPath('/draco/')
-// public/draco/* 文件位置
 ```
 
 基础色 / 漫反射 JPG PNG
