@@ -43,12 +43,16 @@ pg18613196286
 `Content-Disposition`、`Content-Length` 等就需要后端显示暴露
 
 ```js
-// axios interceptors.response
+/**
+ * axios interceptors.response
+ * ArrayBuffer byteLength
+ * Blob size
+ *  */ 
 const {
   headers,
+  config,
   status,
   data: { code },
-  data,
 } = response
 if (data instanceof Blob) {
   // 1. RFC 5987（优先）

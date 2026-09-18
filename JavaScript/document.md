@@ -200,6 +200,7 @@ Blob(blobParts, options: { type: MIME type }) blobParts 是一个可迭代对象
 - slice
 - stream(): 返回一个读取流内容的 ReadableStream 对象
 - text(): 返回一个 Promise 对象，包含 Blob 内容的字符串
+- textStream()
 
 ## FileReader
 
@@ -288,8 +289,14 @@ async function example() {
 ## websocket
 
 ```js
+/**
+ * backpressure: 单个流或一个链式管道调节读/写速度的过程
+ * WebSocketStream 
+ */
 const ws = new WebSocket('ws://example.com/socket');
 ws.binaryType = 'blob'; // 设置为二进制类型，  'blob' 或 'arraybuffer'
+// ws.bufferedAmount 返回 send() 调用排入队列尚未发送的数据量
+// ws.extensions 
 
 // 事件
 ws.onopen = function(event) {
@@ -297,7 +304,7 @@ ws.onopen = function(event) {
 };
 ws.onmessage = async(event) {
   // 1. 从 Blob 转换为文本
-  const blob = event.data;
+  const blob = event.data; // instanceof ArrayBuffer
   const text = await blob.text();
   console.log('Received message:', JSON.parse(text));
 
@@ -308,7 +315,10 @@ ws.onmessage = async(event) {
     const data = new Uint8Array(arrayBuffer)
     console.log('Received message:', data);
   };
+  // reader.addEventListener('load', (event) => {});
   reader.readAsArrayBuffer(blob);
+  // reader.readAsText(blob);
+
 
   // 3. 从 ArrayBuffer + TextDecoder 解析
   const textDecoder = new TextDecoder();
