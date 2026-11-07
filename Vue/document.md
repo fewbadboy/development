@@ -35,6 +35,10 @@ watchEffect(async() => {
 
 watchPostEffect(() => {
   /* 在 Vue 更新后执行 */
+  /**
+   * 1. 增加聊天信息后，滚动到最底部
+   * 2. 动态聚焦到输入框
+   */
 })
 ```
 
@@ -66,26 +70,6 @@ useComposable(() => likes)
 </script>
 ```
 
-### 单向数据流
-
-- `const counter = ref(props.initialCounter)` 仅作为初始值
-- `const normalizedSize = computed(() => props.size.trim().toLowerCase())` 转换
-
-### 事件
-
-```vue
-<script setup lang="ts">
-interface SubmitPayload {
-  email: string
-  password: string
-}
-const emit = defineEmits({
-  submit: [payload: SubmitPayload]
-})
-// emit('submit', { email, password })
-</script>
-```
-
 ### v-model
 
 ```vue
@@ -101,19 +85,6 @@ const [model, modifiers] = defineModel('title', {
   }
 })
 console.log(modifiers) // { capitalize: true }
-</script>
-```
-
-### 透传 Attributes
-
-```vue
-<script setup lang="ts">
-defineOptions({
-  inheritAttrs: false // 单节点关闭自动透传 attribute
-})
-
-// 访问一个组件的所有透传 attribute
-const attrs = useAttrs()
 </script>
 ```
 
@@ -138,39 +109,19 @@ const slots = useSlots()
 </script>
 ```
 
-### 异步组件
-
-```vue
-<script setup lang="ts">
-import { useTemplateRef, defineAsyncComponent, ComponentPublicInstance } from 'vue'
-
-// 组件的具体类型无法获得 可以使用 ComponentPublicInstance 
-const compRef = useTemplateRef<ComponentPublicInstance>('compRef')
-
-const AsyncComp = defineAsyncComponent(() =>
-  // 加载函数
-  loader: () => import('./Foo.vue'),
-  // 加载异步组件时使用的组件
-  loadingComponent: LoadingComponent,
-  // 展示加载组件前的延迟时间，默认为 200ms
-  delay: 200,
-  // 加载失败后展示的组件
-  errorComponent: ErrorComponent,
-  // 如果提供了一个 timeout 时间限制，并超时了
-  // 也会显示这里配置的报错组件，默认值是：Infinity
-  timeout: 3000
-)
-</script>
-<template>
-  <Suspense>
-    <component :is="AsyncComp" ref="compRef"></component>
-    <template #fallback>
-      正在加载...
-    </template>
-  </Suspense>
-</template>
-```
-
-##
+## 响应式工具函数
 
 - toValue(maybeRefOrGetter)
+- shallowRef(value) 只有对 `.value` ```进行响应式处理，深层嵌套的对象不会被响应式处理
+
+```js
+const state = shallowRef({ count: 1 })
+// 不会触发更改
+state.value.count = 2
+// 会触发更改
+state.value = { count: 2 }
+```
+
+- triggerRef()
+- toRaw() 将一个代理对象转换为原始对象
+- markRaw() 标记一个对象为原始对象，不可被转为代理对象

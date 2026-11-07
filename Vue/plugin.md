@@ -63,3 +63,17 @@ export default defineConfig({
 - openWhenHidden: true 禁掉标签页“隐藏自动切断”机制
 
 ## [socket.io](https://socket.io/)
+
+## OXC
+
+## vite
+
+```sh
+pnpm create vite project-name --template vue-ts
+```
+
+### vite-plus
+
+```sh
+vp create vite -- vp-puppy --template vue-ts
+```

@@ -2,6 +2,14 @@
 
 ## 后端
 
+### offset 分页
+
+几十万到百万真实数据测试，再决定优化
+
+### 游标分页
+
+- 递增的主键 id，推荐上一页最后一条记录的 id 作为下一页的游标
+
 ### 接口属性
 
 - 驼峰
@@ -26,8 +34,6 @@ Java `long` 范围 -2^63 ~ 2^63-1, 而前端 `Number.MAX_SAFE_INTEGER` 为 2^53 
 很多后端框架在 JSON 里将 `long` 转为 `string`,就是因为精度问题
 
 主键不再使用自增 ID，而是用 UUID 或 Snowflake ID(分布式唯一 ID 生成算法)
-
-pg18613196286
 
 ### 文件下载
 
@@ -58,7 +64,15 @@ if (data instanceof Blob) {
   // 1. RFC 5987（优先）
   return Promise.resolve({
     data,
-    disposition: decodeURIComponent(headers['content-disposition'].match(/filename\*=UTF-8''(.+?)(;|$)/)?.[1]),
+    disposition: decodeURIComponent(headers['content-disposition'].match(/filename=UTF-8''(.+?)(;|$)/)?.[1]),
   })
 }
 ```
+
+## PATCH 请求
+
+适合状态切换，开关
+
+## HTTPS
+
+加密传输过程(网络上旁观者无法直接读取密码内容)

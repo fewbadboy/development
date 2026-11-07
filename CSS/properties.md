@@ -1,11 +1,5 @@
 # Properties
 
-## 自定义 CSS 属性遍历
-
-```css
---main-color: #409eff;
-```
-
 ## backdrop-filter
 
 作用域当前元素底下的背景，通常制作毛玻璃磨砂效果，高斯模糊遮罩层
@@ -13,10 +7,6 @@
 ## clip-path
 
 - clip-path: inset/circle/ellipse/polygon/path/rect
-
-## filter
-
-作用于当前元素本身(包括背景，文字及子元素)
 
 ## grid
 
@@ -27,14 +17,16 @@
 ```css
 .wrapper {
   display: grid;
-  /* 显示网格轨道 */
+  /* 定义网格轨道 三行三列 */
   grid-template-areas: 
-    "a a b"
-    "a a b";
-  /* 显示网格轨道的大小 */
+    "header header header"
+    "sidebar main main"
+    "footer footer footer";
+  /* 定义网格轨道的大小 */
   /** fraction */
-  grid-template-columns: repeat(3, 1fr); /* min-content max-content minmax() */
-  grid-template-rows: 100px;
+  /* min-content max-content minmax() */
+  grid-template-columns: 180px repeat(2, 1fr); 
+  grid-template-rows: 60px 1fr 80px;
   /* 内容超出显示定义的网格轨道，自动创建的轨道的行为 */
   grid-auto-columns: 100px;
   grid-auto-rows: 100px;
@@ -42,7 +34,7 @@
   /* 网格间距 */
   grid-column-gap: 16px;
   grid-row-gap: 16px;
-  /* 网格项的行和列 */
+  /* 网格项的行和列网格线开始结束 */
   grid-row: 2 / 4;
   grid-row: 2 / -1;
   grid-column: 1 / span 2;

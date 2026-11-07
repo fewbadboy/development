@@ -15,15 +15,6 @@
   - WebKit
   - Gecko
 
-## Fetch metadata request header
-
-- Sec-Fetch-Site
-- Sec-Fetch-Mode
-- Sec-Fetch-User
-- Sec-Fetch-Dest
-
-上面的标头不能通过 JavaScript 修改
-
 ## Long Task
 
 需要超过 50ms 完成的任务
@@ -111,6 +102,12 @@ new Intl.DateTimeFormat("zh-CN", {
 
 异步的，观察逻辑运行在浏览器的主线程之外，只有在交叉状态发生变化时才触发回调，性能极佳
 
+- delay
+- trackVisibility
+- root
+- rootMargin
+- threshold
+
 ```js
 const observer = new IntersectionObserver((entries, self) => {
   entries.forEach((entry) => {
@@ -126,13 +123,11 @@ const observer = new IntersectionObserver((entries, self) => {
   threshold: 0.5 // 元素露出 50% 时触发回调
 })
 
-const target = document.querySelector('#my-element')
-observer.observe(target)
+const targets = document.querySelectorAll('[data-src]')
+targets.forEach((target) => {
+  observer.observe(target)
+})
 ```
-
-## WebRTC
-
-## CSP
 
 ## HTTP
 
@@ -145,7 +140,6 @@ observer.observe(target)
 - 400: Bad Request 请求格式错误
 - 401: Unauthorized 未认证
 - 403: Forbidden 已登录但没权限
-- 404: Not Found 资源不存在
 - 405: Method Not Allowed
 - 409: Conflict 数据冲突
 - 411: Length Required
@@ -172,5 +166,3 @@ Content-Length: 1048576
 [HLS](https://developer.apple.com/streaming/): 切换多码率
 Chrome 需要 [hls.js](https://github.com/video-dev/hls.js/)
 直播缺点：延迟高，6s 一个 ts，播放器通常缓存 3个 segment 那么延迟 18s。现实 10-30s 很常见
-
-[mediasoup](https://mediasoup.org/)

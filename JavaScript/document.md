@@ -13,17 +13,18 @@
 
 在以下条件下调用 JSON.stringify() 来序列化会失效。
 
-|          类型          |            序列化结果             |
-| :--------------------: | :-------------------------------: |
-|          函数          |              被忽略               |
-|         Symbol         | 被忽略(对象属性值)/null(数组元素) |
-|       undefined        | 被忽略(对象属性值)/null(数组元素) |
-| 循环应用(obj.self=obj) |             抛出错误              |
-|      DOM 节点对象      |                {}                 |
-|         BigInt         |             抛出错误              |
-|        Map/Set         |                {}                 |
-|          Date          |            ISO 字符串             |
-|         RegExp         |                {}                 |
+|类型|序列化结果|
+|:--:|:--:|
+|函数|不是有效值，被忽略|
+|Symbol|不是有效值，被忽略|
+|undefined|不是有效值，被忽略|
+|循环应用(obj.self=obj)|抛出错误|
+|Infinity/NaN/null|null|
+|DOM 节点对象|{}|
+|BigInt|抛出错误(除非实现了 toJSON 方法)|
+|Map/Set|{}|
+|Date|ISO 字符串|
+|RegExp|{}|
 
 ## Object
 
@@ -49,11 +50,6 @@
 
 - stringify(value, replacer, space)
 
-|          类型          |            序列化结果             |
-| :--------------------: | :-------------------------------: |
-|          NaN           |              null                 |
-|          Infinity      |              null                 |
-
 ```js
 JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 ```
@@ -74,6 +70,7 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 - at(index) index < 0 时，访问索引 index + array.length 的值
 - copyWithin(element, start, end) 将该数组的一部分复制到同一数组的另一个位置
 - fill(value, start, end)
+- flatMap(callbackFn)
 - reduce(callbackFn, initialValue): `(accumulator, currentValue, currentIndex, array)`
 
 ```js
@@ -82,6 +79,8 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
   .then((result3) => {
     /* use result3 */
   })
+
+[].reduce((acc, cur) => Math.max(acc, cur), 0) // 0
 ```
 
 ## String
@@ -90,10 +89,13 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 
 - at(index)
 - startsWith(searchString, position) 返回 boolean
+- endsWith(searchString, position) 返回 boolean
 - match(regexp) 返回一个数组匹配结果 或 null
 - padEnd(targetLength, padString)
 - repeat(count)
 - replace(pattern, replacer): replacer(match, p1, p2,... pN, offset, string, groups)
+- search(regexp) 返回匹配的索引，-1 表示未匹配
+- substring(start, end) 返回子字符串，不包含 end 索引
 
 ```js
 "xxx".replace("", "_") // "_xxx"
@@ -184,7 +186,7 @@ const getImage = cached((url) => fetch(url).then((res) => res.blob()))
 
 ## Encode
 
-- encodeURI()： 转义字符，除 `A–Z a–z 0–9 - _ . ! ~ * ' ( ) ; / ? : @ & = + $ , #` 字符
+- encodeURI()：转义除 `A–Za–z0–9 - _ . ! ~ * ' ( ) ; / ? : @ & = + $ , #` 字符，UTF-8 编码
 - encodeURIComponent(): 除 `A–Z a–z 0–9 - _ . ! ~ * ' ( )`
 - TextEncoder 默认使用 UTF-8 编码将字符串转换为字节流
   - encode(str): 将字符串转换为 Uint8Array 字节流

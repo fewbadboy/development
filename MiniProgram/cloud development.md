@@ -1,30 +1,5 @@
 # cloud development
 
-## 存储
-
-```js
-wx.cloud.uploadFile()
-```
-
-## 定时触发器
-
-配置文件放在定时执行那个云函数的根目录下
-
-```json
-{
-  "triggers": [
-    {
-      // name: 触发器的名字，规则见下方说明
-      "name": "myTrigger",
-      // type: 触发器类型，目前仅支持 timer (即 定时触发器)
-      "type": "timer",
-      // 秒(0-59) 分钟 小时(0-23) 日(1-31) 月(1-12) 星期(0-6) 年
-      "config": "0 0 2 1 * * *"
-    }
-  ]
-}
-```
-
 ## 数据库
 
 服务端时间：`db.serverDate({ offset: 0 })`
@@ -69,10 +44,6 @@ db.user.createIndex({
 }
 ```
 
-### 时区
-
-默认时区 UTC+0, 设置 UTC+8 时，需要设置函数的环境变量 `TZ: Asia/Shanghai`
-
 ## 云函数示例
 
 注意：
@@ -90,7 +61,7 @@ const db = cloud.database({
   throwOnNotFound: false, // 防止 doc.get 获取不到抛出异常
 });
 
-const _ = db.command;
+const _ = db.command; // 指令
 const $ = db.command.aggregate;
 
 const pageSize = 20;
@@ -115,10 +86,6 @@ exports.main = async (event, context) => {
   const { pageIndex } = event;
 
   const { OPENID, APPID } = cloud.getWXContext();
-
-  /**
-   * 返回需要的字段提升查询速度
-   */
 };
 
 /**
@@ -147,10 +114,16 @@ const $ = db.command.aggregate // 聚合
 const MAX_LIMIT = 100 
 db.collection('users').doc('id').get().then(({ data }) => {  }) // 对象
 
+// where 
 db.collection('users').where({ done: true }).get().then(({ data }) => {  }) // 数组
 
 db.collection('users')
   .where({ age: _.gte(18).and(_.lt(45)) })
+  // 返回需要的字段, 默认附带 _id
+  .field({
+    name: 1,
+    age: 1
+  })
   .skip(0)
   .limit(MAX_LIMIT)
   .get()
@@ -203,20 +176,13 @@ try {
 /**
  * update 局部更新一个或多个
  * set 替换一个记录
- * 
- * 指令
- * inc 自增
- * mul 自乘
- * push\pop\shift\unshift
  */
 
 db.collection('users').doc('id').remove() // 删除单个记录
 
-
 /**
- * 聚合
- * 按照 group 字段分组
- * 返回 { list： [{ _id, avg }] }
+ * 聚合: 按照 group 字段分组
+ * 返回 { list： [{ group, avg, doubleAvgSales }] }
  *  */ 
 await db.collection('users').aggregate()
   .match()
@@ -224,6 +190,17 @@ await db.collection('users').aggregate()
     _id: '$group',
     avg: $.avg('$sales')
   })
-  .project()
+  .addFields({
+    doubleAvgSales: $.multiply(['$avg', 2])
+  })
+  .sort({
+    avg: -1
+  })
+  .project({
+    _id: 0,
+    group: '$_id',
+    avg: 1,
+    doubleAvgSales: 1
+  })
   .end()
 ```
