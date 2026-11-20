@@ -76,3 +76,16 @@ if (data instanceof Blob) {
 ## HTTPS
 
 加密传输过程(网络上旁观者无法直接读取密码内容)
+
+## Password Hashing (密码哈希)
+
+- argon2id
+
+## Encryption(加密算法)
+
+## MFA (多因素认证)
+
+- TOTP 动态验证码（页面显示二维码，手机 Google Authenticator 扫码绑定，以后登录时输入 6 位动态验证码）
+- 短信验证码
+- 硬件安全密钥: Web 页面调用浏览器 WebAuthn API，用户插入 USB 安全密钥验证
+- Passkey（通行密钥）:同样调用 WebAuthn API，可以使用 Windows Hello、手机指纹、Face ID 等

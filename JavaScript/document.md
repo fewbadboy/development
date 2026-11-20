@@ -26,6 +26,11 @@
 |Date|ISO 字符串|
 |RegExp|{}|
 
+```js
+// JSON.parse(JSON.stringify(obj))
+structuredClone(obj) // 深拷贝 obj, ES2022+
+```
+
 ## Object
 
 `.expression` 获取属性, expression 必须是一个有效的 JavaScript 标识符
@@ -37,12 +42,20 @@
 - assign(target, source1, ...) 复制所有 source 自身可枚举属性到 target 对象
 - groupBy(items, callbackFn)
 - is(v1, v2) 比较严格相等
+- freeze() shallow,冻结对象，防止对象的属性被修改
 
 1. `for...in` 遍历对象自身和继承的可枚举属性
 2. `Object.keys()` 遍历对象自身的所有可枚举的属性的键名
 3. `JSON.stringify()` 序列化对象自身可枚举的属性
 
 `JSON.parse` 纯文本转换，就算解析出来的看起来是脚本也绝对不执行，是安全的 API
+
+```js
+Object.prototype.toString.call([]) // '[object Array]'
+
+const user = { name: 'java' }
+const updatedUser = { ...user, name: 'javascript' }
+```
 
 ## JSON
 
@@ -85,13 +98,14 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 
 ## String
 
+字符串是原始值（primitive），不可变（immutable），所有 String 方法都不会改动原字符串，只会返回一个新值
+
 实例属性
 
 - at(index)
-- startsWith(searchString, position) 返回 boolean
-- endsWith(searchString, position) 返回 boolean
+- startsWith/endsWith(searchString, position) 返回 boolean
 - match(regexp) 返回一个数组匹配结果 或 null
-- padEnd(targetLength, padString)
+- padEnd/padStart(targetLength, padString)
 - repeat(count)
 - replace(pattern, replacer): replacer(match, p1, p2,... pN, offset, string, groups)
 - search(regexp) 返回匹配的索引，-1 表示未匹配

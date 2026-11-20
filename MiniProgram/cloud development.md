@@ -24,25 +24,10 @@ db.user.createIndex({
 - 适度冗余换性能
 - 围绕查询设计(而不是围绕数据关系)
 
-### 权限规则
+### 权限管理
 
-示例：仅能修改自己的信息，(未登录 auth 为 空)
-
-全局函数 `get()` 获取指定记录
-
-- auth 用户登录信息
-- doc 记录信息
-- now 当前时间戳
-
-```json
-{
-  "read": true,
-  "write": "auth.openid === doc._openid",
-  "create": true,
-  "update": true,
-  "delate": "get(`database.user.${id}`).isManager" // 仅管理员才能删除
-}
-```
+- 小程序端（前端代码直接连数据库）→ 读写数据受安全规则限制
+- 管理端（云函数、云控制台）→ 读写数据所有权限，不受限制
 
 ## 云函数示例
 

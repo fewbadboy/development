@@ -93,10 +93,8 @@ services:
       - postgres-password
     volumes:
       - postgres-data:/var/lib/postgresql
-    ports:
-      - 127.0.0.1:5432:5432
     networks:
-      - web
+      - backend
     # 健康检查
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
@@ -113,31 +111,42 @@ services:
       DATABASE_USER: ${POSTGRES_USER:-postgres}
       DATABASE_NAME: ${POSTGRES_DB:-postgres}
       DATABASE_PASSWORD_FILE: /run/secrets/postgres-password
-      REDIS_HOST: redis
-      REDIS_PORT: "6379"
-      REDIS_PASSWORD_FILE: /run/secrets/redis-password
     secrets:
       - postgres-password
-      - redis-password
+    user: 1000:1000 # 1000:1000 是普通用户，避免以 root 运行
+    logging: # 日志轮转，防止日志撑爆磁盘
+      driver: json-file
+      options:
+        max-size: "100m"
+        max-file: "3"
     ports:
       - 8080:8080
     networks:
       - web
+      - backend
     depends_on:
       postgres:
-        condition: service_healthy
-      redis:
         condition: service_healthy
 volumes:
   postgres-data:
 
 secrets:
   postgres-password:
-    file: ./postgres-password.txt
+    file: ./postgres-password.secret
 
 networks:
-  web:
-    driver: bridge
+  web: {}
+  backend:
+    internal: true # 内部网络，只能被容器访问
+```
+
+```sh
+chmod 600 postgres-password.secret # 只能被当前用户读写
+# openssl rand -base64 32 生成 32 字节的随机密码，用于加密 postgres 数据库密码
+echo "postgres-password.secret" >> .gitignore 
+echo ".env" >> .gitignore
+
+docker compose exec postgres psql -U postgres # 进入 postgres 容器，执行 psql 命令
 ```
 
 ```sh
@@ -148,7 +157,7 @@ docker compose up -d --build
 # 查看 compose 容器状态
 docker compose ps
 # 查看 compose 容器日志
-docker compose logs -f postgres redis web
+docker compose logs -f postgres web
 ```
 
 ## 集群 Kubernetes

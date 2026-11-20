@@ -125,3 +125,4 @@ state.value = { count: 2 }
 - triggerRef()
 - toRaw() 将一个代理对象转换为原始对象
 - markRaw() 标记一个对象为原始对象，不可被转为代理对象
+- provide(key, value) 提供一个响应式依赖，可以在子组件中使用 inject() 接收

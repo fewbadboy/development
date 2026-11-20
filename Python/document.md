@@ -1,6 +1,6 @@
 # Python
 
-## [虚拟环境](https://fastapi.tiangolo.com/zh/virtual-environments/#activate-the-virtual-environment)
+## [虚拟环境](https://docs.python.org/zh-cn/3.15/tutorial/venv.html)
 
 ```shell
 # Windows PowerShell
@@ -12,40 +12,4 @@ python -m venv .env
 deactivate
 ```
 
-## 依赖管理 uv
-
-```shell
-# 安装多个版本
-# install uninstall list pin find
-uv python install 3.13 3.14
-
-# 当前目录使用特定版本
-uv python pin 3.13
-
-# 创建项目
-# add/remove sync lock run build publish
-# uv lock --upgrade
-# uv lock --upgrade-package <package>==<version>
-# uv sync
-uv init <project-name>
-
-# 创建虚拟环境
-uv venv --python 3.14.7
-
-# 取代 pip 
-uv pip install/show/check/list/uninstall/tree
-
-# 清理缓存
-uv cache clean/prune/dir
-
-# 升级 
-uv self update
-
-# 安装工具，比反复调用 uvx 方便
-uv tool install/upgrade
-
-# 删除
-rm $HOME\.local\bin\uv.exe
-rm $HOME\.local\bin\uvx.exe
-rm $HOME\.local\bin\uvw.exe
-```
+## 依赖管理 [uv](https://docs.astral.sh/uv/reference/cli/)
