@@ -1,5 +1,219 @@
 # document
 
+## V8
+
+Scanner 分词 → Parser 构建 AST → 作用域分析
+
+## Call Stack
+
+追踪函数执行的 LIFO 数据结构
+每一个函数执行的时候创建一个执行上下文(包含参数，变量环境、词法环境和 this 指向等)推入调用栈
+函数返回的时候，执行上下文从调用栈中弹出，释放内存
+
+## Scope
+
+- Global
+- Function
+  - var(声明提升)
+- Block
+  - let/const
+
+`globalThis`
+
+```js
+// 不管函数还是全局
+if (true) {
+  let blockLet = "I'm block-scoped";
+  const blockConst = "Me too";
+  var functionVar = "I escape the block!";
+} 
+
+// 编译器记录函数体内的 var 声明
+// 执行上下文创建时，按上一步记录的 var 声明建立并绑定并初始化为 undefined(变量提升到变量环境)
+```
+
+## Closure
+
+```js
+function setupHandler(element) {
+  const handler = function() {}
+  element.addEventListener('click', handler)
+
+  return function removeHandler() {
+    element.removeEventListener('click', handler)
+  }
+}
+
+const removeHandler = setupHandler(element)
+removeHandler()
+```
+
+## await
+
+```js
+async function foo() {
+  console.log('foo start');
+  await Promise.resolve(); // await 之后剩下的代码整体添加到微任务队列中
+  console.log('foo end');
+}
+
+console.log('script start');
+foo();
+console.log('script end');
+// script start
+// foo start
+// script end
+// foo end
+```
+
+## innerHTML/textContent/createTextNode
+
+innerHTML 会解析 HTML(能够执行脚本(XSS 攻击))
+textContent 纯文本
+
+## fetch
+
+```js
+const url = new URL('https://example.com/api/data')
+url.searchParams.set('name', 'java')
+
+const params = new URLSearchParams({
+  name: 'java',
+})
+
+await fetch(url, {})
+// await fetch(`${url}?${params}`)
+```
+
+## class
+
+基于 prototype 的语法糖
+
+```js
+function Base() {
+  this.init()                    // this 是外面 call 进来的那个对象
+}
+Base.prototype.init = function () { console.log('Base.init') }
+
+function Derived() {
+  Base.call(this)                // ← super() 就是这一句：把当前对象交给 Base
+  this.value = 42                // ← 字段初始化，排在 super 之后
+}
+Derived.prototype = Object.create(Base.prototype)   // 原型链：Derived → Base
+Derived.prototype.constructor = Derived
+Derived.prototype.init = function () {              // 子类重写 init
+  console.log('Derived.init', this.value)
+}
+
+// class 
+class Base {
+  constructor() { 
+    console.log('From Base',this)
+    this.init()
+  }   // 此时子类字段还没赋值
+  set value(v) { console.log('setter 触发', v) }
+  init() {console.log('From Base')}
+}
+class Derived extends Base {
+  value = 42 // 不会触发 setter
+  #privateValue = 'Derived' // 私有属性
+  constructor() {
+    super()
+    // this.value = 42 // 会触发 setter
+  }
+  init() {
+    console.log('From Derived',this)
+    console.log('Get Derived value', this.value) // undefined，不是 42
+  } 
+  start() {
+    setInterval(this.tick.bind(this), 1000)
+  }
+  tick() {  
+    console.log(this.#privateValue)
+  }
+}
+new Derived() // Derived { value: 42 }
+
+// From Base -> Derived {}
+// From Derived -> Derived {}
+// Get Derived value undefined
+```
+
+## this
+
+优先级
+
+1. new 绑定
+2. 显示绑定(call,apply,call)
+3. 隐式绑定(对象方法调用)
+4. 默认绑定(普通函数调用)
+5. 箭头函数 this 绑定定义时的执行上下文
+
+普通函数的 this 是调用时由谁调用它决定的
+
+箭头函数的 this 是定义时的执行上下文
+
+```js
+class Counter {
+  count = 0 // 实例字段
+  // 实例字段，而不是方法
+  increment = () => {
+    this.count++
+  }
+}
+
+const counter = new Counter()
+const inc = counter.increment
+inc()
+console.log(counter.count) // 1
+```
+
+## Class
+
+- constructor 方法
+  - 创建和初始化该类的对象实例
+  - 不写 constructor 方法，会自动添加一个空的 constructor 方法
+  - 在 base 类上，默认是空函数
+  - 派生类的 constructor 方法必须调用 super 函数(也就是父类构造函数)
+  -
+
+用 new 去实例化类(创建对象)时经过一下步骤：
+
+1. (如果时派生类)调用 super 函数之前无法获取 this 指向，因为还没初始化 this 指向
+2. (如果时派生类)调用 super 函数(调用当前类原型的 constructor 方法，初始化父类的 this 指向)
+3. 当前类的 fields 初始化
+4. super() 调用后的构造函数主体调用
+
+**注意**
+在执行构造函数之前，方法和原型链已经在 this 上初始化了
+
+```js
+class Base {
+  static staticFields = 0 // 静态字段
+  static staticMethod() {}
+
+  #privateFields = 0 // 私有字段
+  #privateMethod() {}
+
+  constructor() {
+    console.log('From Base',this)
+    this.init()
+  }
+}
+```
+
+## Pure function
+
+纯函数是指在给定相同的输入，总是返回相同的输出，不会依赖于外部状态
+
+impure function
+
+- 读写 DOM
+- HTTP 请求
+- Log error
+- localStorage 存储
+- 用户事件的响应
+
 ## Data URLs
 
 [MIME_types](https://developer.mozilla.org/en-US/docs/Web/HTTP/Basics_of_HTTP/MIME_types)
@@ -109,7 +323,6 @@ JSON.stringify({x: 1, y:2, toJSON() { return this.x + this.y }}) // '3'
 - repeat(count)
 - replace(pattern, replacer): replacer(match, p1, p2,... pN, offset, string, groups)
 - search(regexp) 返回匹配的索引，-1 表示未匹配
-- substring(start, end) 返回子字符串，不包含 end 索引
 
 ```js
 "xxx".replace("", "_") // "_xxx"

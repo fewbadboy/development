@@ -129,6 +129,16 @@ targets.forEach((target) => {
 })
 ```
 
+## MutationObserver
+
+监听对 DOM 树的修改
+
+## Worker
+
+- postMessage(message, transfer)
+  - transfer 可选，声明"这个对象不要复制，直接把所有权交给 worker 线程"。供给目的地端，并且它们在发送端不再可用。(供大数据量传输)
+  - terminate() 终止 worker 线程，释放资源
+
 ## HTTP
 
 ### 响应状态码
